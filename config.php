@@ -43,8 +43,11 @@ $modulePolicy = ComposerPolicy::ensure($phpFloor, $phpPlatform, [
     'phpstan/phpstan' => '*',
     'phpstan/phpstan-deprecation-rules' => '*',
     'phpstan/phpstan-strict-rules' => '*',
-    'rector/rector' => '*',
 ], minimumStability: 'dev', pinDev: [
+    // Rector 2.9.2 and older bundle a phpdoc-parser that PHPStan 2.4 cannot
+    // read, so Rector crashes on every file. Pinned, not just added, so a repo
+    // that already lists rector is raised too.
+    'rector/rector' => '^2.9.4',
     // Every module is developed and tested against the same Maho floor.
     'mahocommerce/maho' => '>=26.11.1',
     // Every module runs the same Pest major as maho.
@@ -56,8 +59,9 @@ $modulePolicy = ComposerPolicy::ensure($phpFloor, $phpPlatform, [
 ]);
 $libraryPolicy = ComposerPolicy::ensure($phpFloor, $phpPlatform, [
     'friendsofphp/php-cs-fixer' => '*',
-    'rector/rector' => '*',
 ], pinDev: [
+    // Same Rector floor as the modules, for the same PHPStan 2.4 crash.
+    'rector/rector' => '^2.9.4',
     // Same Pest major as maho. Libraries have no storefront, so no browser plugin.
     'pestphp/pest' => '^5',
 ], allowPlugins: [
